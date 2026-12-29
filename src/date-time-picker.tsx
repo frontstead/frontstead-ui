@@ -150,7 +150,6 @@ function DateTimePicker({
               disabled={disabled}
               aria-describedby={describedBy}
               aria-invalid={error ? true : undefined}
-              aria-required={required || undefined}
               className="min-w-40 justify-start font-normal"
             >
               <CalendarIcon aria-hidden="true" />
