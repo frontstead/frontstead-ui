@@ -1,0 +1,3 @@
+@import "../../preset.css";
+@source "../../src";
+@source "./fixture.tsx";

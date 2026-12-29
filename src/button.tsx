@@ -6,7 +6,7 @@ import { cn } from "./cn"
 import { Spinner } from "./spinner"
 
 const buttonVariants = cva(
-  "group/button inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-transparent text-[0.8125rem] font-medium transition-[background-color,border-color,color] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:transition-transform [&_svg:not([class*='size-'])]:size-3.5 hover:[&_svg]:-translate-y-px hover:[&_svg]:translate-x-0.5 motion-reduce:[&_svg]:transform-none shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/80 focus-visible:ring-offset-1 focus-visible:ring-offset-background aria-invalid:ring-destructive/30 dark:aria-invalid:ring-destructive/50 aria-invalid:border-destructive",
+  "group/button inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-transparent text-[0.8125rem] font-medium transition-[background-color,border-color,color] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/80 focus-visible:ring-offset-1 focus-visible:ring-offset-background aria-invalid:ring-destructive/30 dark:aria-invalid:ring-destructive/50 aria-invalid:border-destructive",
   {
     variants: {
       variant: {
@@ -61,6 +61,9 @@ function Button({
   const styles = cn(buttonVariants({ variant, size }), className)
 
   if (asChild) {
+    const inert = disabled || loading
+
+    // Links have no native disabled state, so take them out of pointer and tab reach.
     return (
       <Slot.Root
         data-slot="button"
@@ -68,8 +71,10 @@ function Button({
         data-size={size}
         data-loading={loading || undefined}
         aria-busy={loading || undefined}
+        aria-disabled={inert || undefined}
         className={styles}
         {...props}
+        {...(inert ? { tabIndex: -1 } : null)}
       >
         {children}
       </Slot.Root>
