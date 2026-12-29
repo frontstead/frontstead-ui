@@ -5,6 +5,8 @@ import * as UI from "../../src/index";
 
 const day = new Date(2026, 11, 16, 14, 0);
 const buttons = ["default", "destructive", "outline", "secondary", "ghost", "link"] as const;
+const listingBadges = ["primary", "soft", "outline", "warning", "neutral"] as const;
+const photo = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='450'%3E%3Crect width='300' height='450' fill='%23fff'/%3E%3C/svg%3E";
 const alerts = ["default", "success", "warning", "destructive"] as const;
 
 function Fixture() {
@@ -69,6 +71,41 @@ function Fixture() {
       <UI.Card><UI.CardHeader><UI.CardTitle>Card</UI.CardTitle><UI.CardDescription>Description</UI.CardDescription></UI.CardHeader></UI.Card>
       <UI.Empty title="Nothing yet" description="Description" />
       <UI.Skeleton className="h-4" />
+      <h2>Listings</h2>
+      <div className="flex gap-2">
+        {listingBadges.map((variant) => <UI.ListingBadge key={variant} variant={variant}>{variant}</UI.ListingBadge>)}
+      </div>
+      <UI.Carousel label="Homes">
+        {[1, 2, 3, 4].map((home) => (
+          <UI.ListingCard
+            key={home}
+            href={`#home-${home}`}
+            address={`${home} Main St`}
+            city="Charlotte"
+            state="NC"
+            price={450000}
+            bedrooms={3}
+            imageUrl={photo}
+            photoLabel="Example photo"
+            badges={<UI.ListingBadge>New</UI.ListingBadge>}
+            status={<UI.ListingStatusBadge status="pending" />}
+            place="Neighborhood"
+          />
+        ))}
+      </UI.Carousel>
+      <UI.ListingGallery
+        images={[{ url: photo, alt: "Front" }, { url: `${photo}#2`, alt: "Back" }]}
+        photoLabel="Example photo"
+      />
+      <UI.ListingFilters search="" onSearchChange={() => {}} searchPlaceholder="Address" onClear={() => {}} busy>
+        <UI.FilterMultiSelect
+          label="Areas"
+          options={[{ value: "a", label: "Area A" }, { value: "b", label: "Area B" }]}
+          value={["a"]}
+          onValueChange={() => {}}
+        />
+        <UI.FilterRange minLabel="Min price" maxLabel="Max price" steps={[1, 2]} value={{}} onValueChange={() => {}} />
+      </UI.ListingFilters>
       <UI.Dialog>
         <UI.DialogTrigger asChild><UI.Button id="open-dialog">Open dialog</UI.Button></UI.DialogTrigger>
         <UI.DialogContent>

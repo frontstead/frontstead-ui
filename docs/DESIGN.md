@@ -12,3 +12,8 @@ and accent foregrounds.
 
 Components use semantic classes only. Do not add customer names, assets,
 product routes, or deployment-specific copy to this package.
+
+Listing components belong here when any real estate portal would expect them:
+cards, badges, galleries, carousels, and search filters. They take plain values,
+callbacks, and an optional link component. Data fetching, URL formats, sign-in,
+saved homes, and MLS board notices stay in the application.

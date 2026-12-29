@@ -53,9 +53,13 @@ await writeFile(
 await writeFile(
   `${scratch}/consumer.tsx`,
   `import { Button } from "@frontstead/ui/button";\n` +
+    `import { ListingCard } from "@frontstead/ui/listing-card";\n` +
+    `import { ListingFilters } from "@frontstead/ui/listing-filters";\n` +
     `import { defineTheme } from "@frontstead/ui/theme";\n` +
     `const theme = defineTheme({ palette: { primary: "#065f46" } });\n` +
-    `export const example = <Button>{theme.palette.primary}</Button>;\n`,
+    `export const example = <Button>{theme.palette.primary}</Button>;\n` +
+    `export const card = <ListingCard href="/homes/1" address="123 Main St" price={450000} />;\n` +
+    `export const filters = <ListingFilters search="" onSearchChange={() => {}} />;\n`,
 );
 await writeFile(
   `${scratch}/tsconfig.json`,
