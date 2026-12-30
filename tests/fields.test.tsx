@@ -57,6 +57,11 @@ test("Field owns the control's id and keeps the control's own description", () =
   assert.deepEqual(describedBy(input), ["Note", "Hint"]);
 });
 
+test("Field separates its marker from its label in the control's name", () => {
+  render(<Field label="Phone" marker="(optional)"><Input /></Field>);
+  assert.ok(screen.getByRole("textbox", { name: "Phone (optional)" }));
+});
+
 test("controls outside a Field keep their own props", () => {
   render(<Input id="search" aria-label="Search" aria-invalid />);
   const input = screen.getByLabelText("Search");

@@ -59,7 +59,10 @@ function Field({
       >
         {label}
         {marker ? (
-          <span className="font-normal text-muted-foreground">{marker}</span>
+          <>
+            {" "}
+            <span className="font-normal text-muted-foreground">{marker}</span>
+          </>
         ) : null}
       </Label>
       {labelAction}
