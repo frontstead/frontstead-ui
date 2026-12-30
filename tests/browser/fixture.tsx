@@ -37,7 +37,6 @@ function Fixture() {
       <h2>Controls</h2>
       <div className="flex items-start gap-2">
         <UI.Input data-control aria-label="Input" placeholder="Placeholder" />
-        <UI.NativeSelect data-control aria-label="Native select"><option>One</option></UI.NativeSelect>
         <UI.Select defaultValue="one">
           <UI.SelectTrigger data-control aria-label="Select"><UI.SelectValue /></UI.SelectTrigger>
           <UI.SelectContent><UI.SelectItem value="one">One</UI.SelectItem></UI.SelectContent>
@@ -61,7 +60,6 @@ function Fixture() {
       <UI.Pagination page={1} totalPages={9} getHref={(page) => `#page-${page}`} />
       <UI.Pagination label="Contact pages" page={9} totalPages={9} onPageChange={() => {}}>Page 9 of 9 (214 contacts)</UI.Pagination>
       <div className="p-2"><UI.Checkbox aria-label="Checkbox" defaultChecked /></div>
-      <UI.SelectionCard type="radio" label="Choice" description="Description" error="Error" />
       <UI.Tabs defaultValue="one">
         <UI.TabsList><UI.TabsTrigger value="one">One</UI.TabsTrigger><UI.TabsTrigger value="two">Two</UI.TabsTrigger></UI.TabsList>
         <UI.TabsContent value="one">One</UI.TabsContent>
@@ -83,7 +81,6 @@ function Fixture() {
           selected={{ from: new Date(2026, 11, 8), to: new Date(2027, 0, 2) }}
         />
       </div>
-      <UI.DateTimePicker label="Showing" required value={day} onChange={() => {}} error="Error" />
       <h2>Content</h2>
       <UI.Table>
         <UI.TableHeader><UI.TableRow><UI.SortableTableHead onSort={() => {}}>Price</UI.SortableTableHead></UI.TableRow></UI.TableHeader>

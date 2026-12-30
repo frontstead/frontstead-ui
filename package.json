@@ -1,6 +1,6 @@
 {
   "name": "@frontstead/ui",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Accessible React primitives, real estate listing components, design tokens, and theme tooling for Frontstead applications.",
   "license": "Apache-2.0",
   "type": "module",
@@ -84,11 +84,6 @@
       "import": "./dist/command.js",
       "default": "./dist/command.js"
     },
-    "./date-time-picker": {
-      "types": "./dist/date-time-picker.d.ts",
-      "import": "./dist/date-time-picker.js",
-      "default": "./dist/date-time-picker.js"
-    },
     "./dialog": {
       "types": "./dist/dialog.d.ts",
       "import": "./dist/dialog.js",
@@ -144,11 +139,6 @@
       "import": "./dist/listing-gallery.js",
       "default": "./dist/listing-gallery.js"
     },
-    "./native-select": {
-      "types": "./dist/native-select.d.ts",
-      "import": "./dist/native-select.js",
-      "default": "./dist/native-select.js"
-    },
     "./pagination": {
       "types": "./dist/pagination.d.ts",
       "import": "./dist/pagination.js",
@@ -168,11 +158,6 @@
       "types": "./dist/select.d.ts",
       "import": "./dist/select.js",
       "default": "./dist/select.js"
-    },
-    "./selection-card": {
-      "types": "./dist/selection-card.d.ts",
-      "import": "./dist/selection-card.js",
-      "default": "./dist/selection-card.js"
     },
     "./separator": {
       "types": "./dist/separator.d.ts",
