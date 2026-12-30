@@ -1,6 +1,6 @@
 {
   "name": "@frontstead/ui",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Accessible React primitives, real estate listing components, design tokens, and theme tooling for Frontstead applications.",
   "license": "Apache-2.0",
   "type": "module",
@@ -69,6 +69,11 @@
       "import": "./dist/checkbox.js",
       "default": "./dist/checkbox.js"
     },
+    "./chip": {
+      "types": "./dist/chip.d.ts",
+      "import": "./dist/chip.js",
+      "default": "./dist/chip.js"
+    },
     "./cn": {
       "types": "./dist/cn.d.ts",
       "import": "./dist/cn.js",
@@ -98,6 +103,11 @@
       "types": "./dist/empty.d.ts",
       "import": "./dist/empty.js",
       "default": "./dist/empty.js"
+    },
+    "./field": {
+      "types": "./dist/field.d.ts",
+      "import": "./dist/field.js",
+      "default": "./dist/field.js"
     },
     "./form-message": {
       "types": "./dist/form-message.d.ts",
@@ -138,6 +148,11 @@
       "types": "./dist/native-select.d.ts",
       "import": "./dist/native-select.js",
       "default": "./dist/native-select.js"
+    },
+    "./pagination": {
+      "types": "./dist/pagination.d.ts",
+      "import": "./dist/pagination.js",
+      "default": "./dist/pagination.js"
     },
     "./popover": {
       "types": "./dist/popover.d.ts",

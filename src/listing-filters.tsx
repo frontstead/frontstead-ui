@@ -1,9 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { SearchIcon, SlidersHorizontalIcon, XIcon } from "lucide-react"
+import { SearchIcon, SlidersHorizontalIcon } from "lucide-react"
 
 import { Button } from "./button"
+import { Chip } from "./chip"
 import { cn } from "./cn"
 import {
   Command,
@@ -283,19 +284,11 @@ function FilterMultiSelect({
           {value.map((item) => {
             const name = names.get(item) ?? item
             return (
-              <li
-                key={item}
-                className="inline-flex max-w-full items-center gap-1 rounded border border-border bg-accent py-0.5 pl-2 pr-1 text-xs font-medium text-accent-foreground"
-              >
-                <span className="truncate">{name}</span>
-                <button
-                  type="button"
-                  aria-label={`Remove ${name}`}
-                  onClick={() => onValueChange(value.filter((other) => other !== item))}
-                  className="rounded-sm p-0.5 transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <XIcon aria-hidden="true" className="size-3" />
-                </button>
+              <li key={item} className="flex max-w-full">
+                <Chip
+                  label={name}
+                  onRemove={() => onValueChange(value.filter((other) => other !== item))}
+                />
               </li>
             )
           })}

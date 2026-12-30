@@ -1,8 +1,12 @@
+"use client"
+
 import * as React from "react"
 
 import { cn } from "./cn"
+import { useFieldControl } from "./field-context"
 
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+  const control = useFieldControl(props)
   return (
     <input
       type={type}
@@ -13,7 +17,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
         "aria-invalid:ring-destructive/20 aria-invalid:border-destructive",
         className
       )}
-      {...props}
+      {...control}
     />
   )
 }

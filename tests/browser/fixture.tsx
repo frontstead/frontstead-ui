@@ -21,7 +21,7 @@ function Fixture() {
         <UI.Button id="disabled-link" asChild disabled><a href="#target">Disabled link</a></UI.Button>
       </div>
       <div className="flex gap-2">
-        {buttons.map((variant) => <UI.Badge key={variant} variant={variant}>{variant}</UI.Badge>)}
+        {([...buttons, "success", "warning", "info"] as const).map((variant) => <UI.Badge key={variant} variant={variant}>{variant}</UI.Badge>)}
       </div>
       {alerts.map((variant) => (
         <UI.Alert key={variant} variant={variant}>
@@ -45,6 +45,21 @@ function Fixture() {
         <UI.Button data-control>Submit</UI.Button>
       </div>
       <UI.Textarea aria-label="Textarea" />
+      <div id="fields" className="grid grid-cols-2 gap-4">
+        <UI.Field label="Email" hint="We only use this to reply." error="Enter an email address."><UI.Input type="email" /></UI.Field>
+        <UI.Field label="Phone" marker="(optional)" labelAction={<a href="#help" className="text-xs">Why?</a>}><UI.Input type="tel" /></UI.Field>
+        <UI.Field label="Timing" error="Choose one.">
+          <UI.Select><UI.SelectTrigger className="w-full"><UI.SelectValue placeholder="Choose" /></UI.SelectTrigger><UI.SelectContent><UI.SelectItem value="now">Now</UI.SelectItem></UI.SelectContent></UI.Select>
+        </UI.Field>
+        <UI.Field label="Message" hint="Up to 500 characters."><UI.Textarea /></UI.Field>
+        <UI.Field orientation="horizontal" label="I'm also looking to buy" hint="We'll ask about your search."><UI.Checkbox /></UI.Field>
+      </div>
+      <div id="chips" className="flex gap-2">
+        <UI.Chip label="Ballantyne" onRemove={() => {}} />
+        <UI.Chip label="No matches" variant="warning" onRemove={() => {}} />
+      </div>
+      <UI.Pagination page={1} totalPages={9} getHref={(page) => `#page-${page}`} />
+      <UI.Pagination label="Contact pages" page={9} totalPages={9} onPageChange={() => {}}>Page 9 of 9 (214 contacts)</UI.Pagination>
       <div className="p-2"><UI.Checkbox aria-label="Checkbox" defaultChecked /></div>
       <UI.SelectionCard type="radio" label="Choice" description="Description" error="Error" />
       <UI.Tabs defaultValue="one">

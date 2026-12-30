@@ -27,6 +27,33 @@ import { Button } from "@frontstead/ui/button";
 Use `compileThemeCss` from `@frontstead/ui/theme` at build time to replace the
 default palette with validated application colors. See [DESIGN.md](docs/DESIGN.md).
 
+## Forms
+
+`Field` puts a label, one control, a hint and an error together, and connects
+them for screen readers. `Input`, `Textarea`, `Checkbox` and `SelectTrigger`
+connect themselves. Set `id` on the `Field`, not on the control.
+
+```tsx
+import { Field } from "@frontstead/ui/field";
+import { Input } from "@frontstead/ui/input";
+
+<Field label="Phone" marker="(optional)" hint="For showings only." error={errors.phone}>
+  <Input name="phone" type="tel" />
+</Field>;
+```
+
+Any other control connects by spreading `useFieldControl(props)`, also exported
+from `@frontstead/ui/field`.
+
+## Pagination
+
+Pass `getHref` for links, or `onPageChange` for buttons:
+
+```tsx
+<Pagination as={Link} page={2} totalPages={9} getHref={(page) => `/homes?page=${page}`} />
+<Pagination page={page} totalPages={9} onPageChange={setPage} />
+```
+
 ## Listing components
 
 | Import | Exports |
