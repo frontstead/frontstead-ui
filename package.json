@@ -1,6 +1,6 @@
 {
   "name": "@frontstead/ui",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Accessible React primitives, real estate listing components, design tokens, and theme tooling for Frontstead applications.",
   "license": "Apache-2.0",
   "type": "module",

@@ -133,3 +133,28 @@ test("single-line controls share a height, and text fields avoid iOS zoom on pho
   for (const { tag, font } of controls) if (tag !== "BUTTON") assert.ok(font >= 16, `${tag} is ${font}px`);
   await page.close();
 });
+
+test("calendar arrows sit on the month row, inside the calendar's padding", async () => {
+  const page = await open();
+  const calendar = page.locator("#calendars .rdp-root").first();
+  const frame = await calendar.boundingBox();
+  const caption = await calendar.getByRole("status").boundingBox();
+  const previous = await calendar.getByRole("button", { name: "Go to the Previous Month" }).boundingBox();
+  const next = await calendar.getByRole("button", { name: "Go to the Next Month" }).boundingBox();
+  assert.ok(frame && caption && previous && next);
+  const middle = (box: { y: number; height: number }) => box.y + box.height / 2;
+  assert.ok(Math.abs(middle(previous) - middle(caption)) <= 1);
+  assert.ok(Math.abs(middle(next) - middle(caption)) <= 1);
+  assert.equal(previous.x - frame.x, 12);
+  assert.equal(frame.x + frame.width - (next.x + next.width), 12);
+  await page.close();
+});
+
+test("calendar arrow keys move focus between days", async () => {
+  const page = await open();
+  const calendar = page.locator("#calendars .rdp-root").first();
+  await calendar.locator('[data-day="2026-12-16"] button').focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.evaluate(() => document.activeElement?.closest("[data-day]")?.getAttribute("data-day")), "2026-12-17");
+  await page.close();
+});
