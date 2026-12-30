@@ -57,10 +57,16 @@ function Fixture() {
         <UI.ToggleGroupItem value="two">Two</UI.ToggleGroupItem>
       </UI.ToggleGroup>
       <h2>Dates</h2>
-      <div id="calendars" className="flex">
+      <div id="calendars" className="flex flex-wrap">
         <UI.Calendar mode="single" selected={day} defaultMonth={day} today={new Date(2026, 11, 17)} />
         <UI.Calendar mode="single" selected={day} defaultMonth={day} today={day} />
         <UI.Calendar mode="single" defaultMonth={day} today={new Date(2027, 0, 1)} />
+        <UI.Calendar
+          mode="range"
+          defaultMonth={day}
+          today={new Date(2026, 11, 10)}
+          selected={{ from: new Date(2026, 11, 8), to: new Date(2027, 0, 2) }}
+        />
       </div>
       <UI.DateTimePicker label="Showing" required value={day} onChange={() => {}} error="Error" />
       <h2>Content</h2>
