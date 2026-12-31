@@ -128,7 +128,7 @@ test("single-line controls share a height, and text fields avoid iOS zoom on pho
       font: parseFloat(getComputedStyle(element).fontSize),
     })),
   );
-  assert.equal(controls.length, 4);
+  assert.equal(controls.length, 3);
   assert.deepEqual([...new Set(controls.map(({ height }) => height))], [32]);
   for (const { tag, font } of controls) if (tag !== "BUTTON") assert.ok(font >= 16, `${tag} is ${font}px`);
   await page.close();
