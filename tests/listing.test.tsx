@@ -123,6 +123,71 @@ test("ListingGallery copes with no photos and with a list that shrinks", () => {
   assert.equal(container.innerHTML, "");
 });
 
+test("ListingGallery pages its thumbnails, and follows the photo past the last one in view", () => {
+  const ten = Array.from({ length: 10 }, (_, i) => ({ url: `/${i + 1}.jpg`, alt: `Photo ${i + 1}` }));
+  render(<ListingGallery images={ten} />);
+  assert.equal(screen.queryByRole("button", { name: "More photos" }), null);
+
+  const strip = screen.getByRole("list", { name: "Choose a photo" });
+  Object.defineProperties(strip, { scrollWidth: { value: 1000 }, clientWidth: { value: 350 } });
+  [...strip.children].forEach((item, i) =>
+    Object.defineProperties(item, { offsetLeft: { value: i * 100 }, offsetWidth: { value: 90 } }),
+  );
+  strip.scrollTo = (({ left }: ScrollToOptions) => {
+    strip.scrollLeft = left!;
+    fireEvent.scroll(strip);
+  }) as typeof strip.scrollTo;
+  fireEvent.scroll(strip);
+
+  const more = screen.getByRole("button", { name: "More photos" }) as HTMLButtonElement;
+  const earlier = screen.getByRole("button", { name: "Earlier photos" }) as HTMLButtonElement;
+  assert.equal(earlier.disabled, true);
+  fireEvent.click(more);
+  assert.equal(strip.scrollLeft, 300);
+  assert.equal(shown(), "Photo 1");
+  fireEvent.click(more);
+  assert.equal(strip.scrollLeft, 600);
+  fireEvent.click(more);
+  assert.equal(strip.scrollLeft, 650);
+  assert.equal(more.disabled, true);
+  fireEvent.click(earlier);
+  assert.equal(strip.scrollLeft, 340);
+
+  fireEvent.click(screen.getByRole("button", { name: "Show photo 7 of 10" }));
+  const next = screen.getByRole("button", { name: "Next photo" });
+  fireEvent.click(next);
+  assert.equal(shown(), "Photo 8");
+  assert.equal(strip.scrollLeft, 650);
+  for (let i = 0; i < 3; i++) fireEvent.click(next);
+  assert.equal(shown(), "Photo 1");
+  assert.equal(strip.scrollLeft, 0);
+});
+
+test("ListingGallery shows a panel after the photos, which keeps its own touches and keys", () => {
+  render(
+    <ListingGallery images={photos.slice(0, 2)} panels={[{ id: "map", label: "Map", content: <button>Zoom in</button> }]} />,
+  );
+  const gallery = screen.getByRole("region", { name: "Listing photos" });
+  assert.equal(screen.queryByText("Zoom in"), null);
+  assert.ok(screen.getByText("1 / 2"));
+
+  fireEvent.keyDown(gallery, { key: "ArrowRight" });
+  const [arrow, choice] = screen.getAllByRole("button", { name: "Map" });
+  fireEvent.click(arrow);
+  const inside = screen.getByText("Zoom in");
+  assert.equal(choice.getAttribute("aria-current"), "true");
+  assert.equal(screen.queryByText("2 / 2"), null);
+
+  fireEvent.keyDown(inside, { key: "ArrowRight" });
+  fireEvent.touchStart(inside, { touches: [{ clientX: 200 }] });
+  fireEvent.touchEnd(inside, { changedTouches: [{ clientX: 50 }] });
+  assert.ok(screen.getByText("Zoom in"));
+
+  fireEvent.click(screen.getByRole("button", { name: "Next photo" }));
+  assert.equal(shown(), "Photo 1");
+  assert.equal(screen.queryByText("Zoom in"), null);
+});
+
 test("Carousel hides its buttons when every slide fits, and pages by a full view", () => {
   render(<Carousel label="Homes" nextLabel="Next homes">{photos.map((p) => <p key={p.url}>{p.alt}</p>)}</Carousel>);
   assert.equal(screen.getByRole("region", { name: "Homes" }).getAttribute("aria-roledescription"), "carousel");
