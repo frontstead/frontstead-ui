@@ -1,6 +1,6 @@
 {
   "name": "@frontstead/ui",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Accessible React primitives, real estate listing components, design tokens, and theme tooling for Frontstead applications.",
   "license": "Apache-2.0",
   "type": "module",
@@ -153,6 +153,16 @@
       "types": "./dist/pagination.d.ts",
       "import": "./dist/pagination.js",
       "default": "./dist/pagination.js"
+    },
+    "./photo": {
+      "types": "./dist/photo.d.ts",
+      "import": "./dist/photo.js",
+      "default": "./dist/photo.js"
+    },
+    "./photo-gallery": {
+      "types": "./dist/photo-gallery.d.ts",
+      "import": "./dist/photo-gallery.js",
+      "default": "./dist/photo-gallery.js"
     },
     "./popover": {
       "types": "./dist/popover.d.ts",

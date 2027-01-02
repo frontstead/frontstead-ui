@@ -2,6 +2,8 @@ import * as React from "react"
 
 import { cn } from "./cn"
 import { ListingPhotoLabel } from "./listing-badge"
+import { Photo, PhotoSkeleton } from "./photo"
+import { Skeleton } from "./skeleton"
 
 type ListingCardProps = Omit<React.ComponentProps<"a">, "href" | "children"> & {
   href: string
@@ -29,7 +31,12 @@ type ListingCardProps = Omit<React.ComponentProps<"a">, "href" | "children"> & {
   locale?: string
 }
 
-/** The whole card is one link, so its slots must not hold links or buttons. */
+/**
+ * Has no state of its own, so it renders on the server, where `as` can be Next.js
+ * `Link`. Only its `Photo` runs in the browser.
+ *
+ * The whole card is one link, so its slots must not hold links or buttons.
+ */
 function ListingCard({
   as: Comp = "a",
   className,
@@ -66,16 +73,13 @@ function ListingCard({
       )}
       {...props}
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-secondary/40">
-        {imageUrl ? (
-          <img src={imageUrl} alt={imageAlt} className="h-full w-full object-cover" />
-        ) : null}
+      <Photo src={imageUrl ?? undefined} alt={imageAlt} className="aspect-[4/3] w-full border-b border-border">
         {imageUrl && photoLabel ? <ListingPhotoLabel>{photoLabel}</ListingPhotoLabel> : null}
-        <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+        <span className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
           <span className="flex flex-wrap gap-1">{badges}</span>
           {status}
-        </div>
-      </div>
+        </span>
+      </Photo>
       <div className="flex flex-1 flex-col p-4">
         <div className="flex flex-wrap items-baseline justify-between gap-x-2">
           {price != null ? (
@@ -105,6 +109,30 @@ function ListingCard({
   )
 }
 
+/** Holds a card's place while the homes themselves are still loading. */
+function ListingCardSkeleton({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="listing-card-skeleton"
+      aria-hidden="true"
+      className={cn("flex flex-col overflow-hidden rounded-md border border-border bg-card", className)}
+      {...props}
+    >
+      <div className="relative aspect-[4/3] w-full border-b border-border bg-secondary/40">
+        <PhotoSkeleton />
+      </div>
+      <div className="flex flex-col gap-2 p-4">
+        <div className="flex justify-between gap-2">
+          <Skeleton className="h-7 w-28 xl:h-8" />
+          <Skeleton className="h-7 w-32 xl:h-8" />
+        </div>
+        <Skeleton className="h-4 w-3/4" />
+        <Skeleton className="mt-2 h-4 w-1/2" />
+      </div>
+    </div>
+  )
+}
+
 /** Columns that fill the width available, never narrower than a readable card. */
 function ListingGrid({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -119,5 +147,5 @@ function ListingGrid({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-export { ListingCard, ListingGrid }
+export { ListingCard, ListingCardSkeleton, ListingGrid }
 export type { ListingCardProps }

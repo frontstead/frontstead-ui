@@ -54,11 +54,39 @@ Pass `getHref` for links, or `onPageChange` for buttons:
 <Pagination page={page} totalPages={9} onPageChange={setPage} />
 ```
 
+## Photos
+
+`Photo` is for any picture: a card, a course page, a blog post. Its frame holds
+the space and pulses until the picture has loaded, then the picture fades in, so
+the page never jumps. Give the frame a shape with `ratio`, or size it with
+`className`. Use `fit="contain"` when the picture must not be cropped.
+
+```tsx
+import { Photo } from "@frontstead/ui/photo";
+
+<Photo src="/courses/birkdale.jpg" alt="The 18th green" ratio="16/9" loading="lazy" />;
+```
+
+`PhotoGallery` shows a set of photos one at a time. The photo on screen stays
+until the next one has loaded, and the two cross-fade. Give the first image a
+`previewUrl`, such as the small copy on the card that links here, and the gallery
+opens on it at once. `ListingGallery` is the
+same gallery with a label for homes.
+
+```tsx
+import { PhotoGallery } from "@frontstead/ui/photo-gallery";
+
+<PhotoGallery label="Course photos" images={[{ url: "/courses/birkdale.jpg", alt: "The 18th green" }]} />;
+```
+
+`PhotoSkeleton` is the pulse alone, for other things that load into a box, such
+as a map.
+
 ## Listing components
 
 | Import | Exports |
 | --- | --- |
-| `@frontstead/ui/listing-card` | `ListingCard`, `ListingGrid` |
+| `@frontstead/ui/listing-card` | `ListingCard`, `ListingCardSkeleton`, `ListingGrid` |
 | `@frontstead/ui/listing-badge` | `ListingStatusBadge`, `ListingBadge`, `ListingPhotoLabel` |
 | `@frontstead/ui/listing-gallery` | `ListingGallery` |
 | `@frontstead/ui/listing-filters` | `ListingFilters`, `FilterSelect`, `FilterRange`, `FilterMultiSelect` |

@@ -13,6 +13,9 @@ and accent foregrounds.
 Components use semantic classes only. Do not add customer names, assets,
 product routes, or deployment-specific copy to this package.
 
+Every photo goes through `Photo` or `PhotoGallery`, so loading looks the same
+everywhere. Neither knows what the picture shows.
+
 Listing components belong here when any real estate portal would expect them:
 cards, badges, galleries, carousels, and search filters. They take plain values,
 callbacks, and an optional link component. Data fetching, URL formats, sign-in,

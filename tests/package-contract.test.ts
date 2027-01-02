@@ -9,7 +9,7 @@ test("publishes every component source as an explicit subpath", async () => {
   const expected = [
     "alert", "alert-dialog", "avatar", "badge", "button", "calendar", "card", "carousel", "checkbox", "chip",
     "command", "date-time-picker", "dialog", "dropdown-menu", "empty", "field", "form-message", "input",
-    "label", "listing-badge", "listing-card", "listing-filters", "listing-gallery", "native-select", "pagination", "popover", "scroll-area", "select", "selection-card", "separator",
+    "label", "listing-badge", "listing-card", "listing-filters", "listing-gallery", "native-select", "pagination", "photo", "photo-gallery", "popover", "scroll-area", "select", "selection-card", "separator",
     "sheet", "skeleton", "spinner", "table", "tabs", "textarea", "toggle", "toggle-group", "tooltip",
   ];
 

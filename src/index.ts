@@ -42,3 +42,5 @@ export * from "./listing-badge";
 export * from "./listing-card";
 export * from "./listing-filters";
 export * from "./listing-gallery";
+export * from "./photo";
+export * from "./photo-gallery";

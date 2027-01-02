@@ -35,4 +35,11 @@ for (const path of paths) {
   assert.ok(!path.endsWith(".tsbuildinfo") && !path.endsWith("metafile.json"), `tarball contains build metadata: ${path}`);
 }
 
+const dist = (name) => readFile(new URL(`../dist/${name}`, import.meta.url), "utf8");
+const card = await dist("listing-card.js");
+const cardChunk = card.match(/\.\/(chunk-[\w-]+\.js)/)?.[1];
+assert.ok(!card.startsWith('"use client"'), "listing-card must render on the server");
+assert.match(card + (cardChunk ? await dist(cardChunk) : ""), /from "\.\/photo\.js"/);
+assert.match(await dist("photo.js"), /^"use client"/);
+
 console.log(`Verified ${paths.size} allowlisted tarball files.`);

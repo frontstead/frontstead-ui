@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test, { afterEach } from "node:test";
 import "./dom";
 import React from "react";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 
 import { Carousel } from "../src/carousel";
 import { ListingBadge, ListingStatusBadge } from "../src/listing-badge";
@@ -112,6 +112,40 @@ test("ListingGallery sizes the photo's box to the photo, so a label sits on it",
   assert.equal(img.parentElement!.style.height, "100%");
   assert.ok(within(img.parentElement!).getByText("Example photo"));
   assert.equal(screen.queryByRole("button"), null);
+});
+
+const layers = () =>
+  [...document.querySelectorAll<HTMLImageElement>('[data-slot="listing-gallery"] > :first-child img')].map(
+    (img) => `${img.getAttribute("src")}${img.parentElement!.className.split(" ").includes("opacity-0") ? " hidden" : ""}`,
+  );
+
+test("ListingGallery keeps the photo on screen until the next has loaded, then lets it go", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  render(<ListingGallery images={photos} />);
+  const load = (alt: string) => fireEvent.load(screen.getByRole("img", { name: alt }));
+  assert.deepEqual(layers(), ["/1.jpg hidden"]);
+  assert.ok(document.querySelector('[data-slot="photo-skeleton"]'));
+  load("Photo 1");
+
+  const next = screen.getByRole("button", { name: "Next photo" });
+  fireEvent.click(next);
+  assert.ok(screen.getByText("2 / 3"));
+  assert.deepEqual(layers(), ["/1.jpg", "/2.jpg hidden"]);
+  fireEvent.click(next);
+  assert.deepEqual(layers(), ["/1.jpg", "/3.jpg hidden"]);
+
+  fireEvent.error(screen.getByRole("img", { name: "Photo 3" }));
+  assert.deepEqual(layers(), ["/1.jpg hidden", "/3.jpg"]);
+  act(() => t.mock.timers.tick(200));
+  assert.deepEqual(layers(), ["/3.jpg"]);
+});
+
+test("ListingGallery opens on the small copy until the photo has loaded", () => {
+  render(<ListingGallery images={[{ ...photos[0], previewUrl: "/small.webp" }, photos[1]]} />);
+  assert.deepEqual(layers(), ["/small.webp", "/1.jpg hidden"]);
+  assert.equal(shown(), "Photo 1");
+  fireEvent.load(screen.getByRole("img", { name: "Photo 1" }));
+  assert.deepEqual(layers(), ["/small.webp hidden", "/1.jpg"]);
 });
 
 test("ListingGallery copes with no photos and with a list that shrinks", () => {
