@@ -9,4 +9,14 @@ export default defineConfig({
   splitting: true,
   target: "es2022",
   external: ["react", "react-dom"],
+  esbuildPlugins: [
+    {
+      // Shared chunks lose "use client". Importing photo.js itself keeps the
+      // directive, so components that use Photo can still render on the server.
+      name: "keep-photo-client",
+      setup(build) {
+        build.onResolve({ filter: /^\.\/photo$/ }, () => ({ path: "./photo.js", external: true }));
+      },
+    },
+  ],
 });
